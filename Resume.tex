@@ -1,0 +1,143 @@
+\documentclass[10pt,a4paper]{moderncv}
+\moderncvstyle{banking}
+
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.9,bottom=16mm, footskip=6mm]{geometry}
+\usepackage{enumitem}
+% \usepackage{newtxtext,newtxmath} 
+\usepackage{etoolbox}
+\usepackage{anyfontsize}
+
+\usepackage[T1]{fontenc}
+\usepackage[default]{sourcesanspro}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{xstring} % for splitting the first character
+
+
+\AtBeginDocument{%
+  \recomputelengths
+  \fontsize{11pt}{12.6pt}\selectfont
+  \setlist{nosep, topsep=0pt, partopsep=0pt, parsep=0pt}%
+  \setlist[itemize,1]{leftmargin=1.6em, labelsep=0.6em,
+                      itemsep=0.2em, label=\raisebox{0.25ex}{\tiny$\bullet$},
+                      before=\normalfont\normalsize}%
+}
+
+% For a wider space
+\renewcommand*{\makeheaddetailssymbol}{ \,\,|\,\, }
+\colorlet{firstnamecolor}{color0}
+% Personal data
+\name{\textbf{\normalfont Felipe}}{\ \textbf{\normalfont Augusto Bonchristiano}}
+\phone[mobile]{(404) 822-9731}
+\email{felipe.bonchristiano@outlook.com}
+\social[github]{fbonc}
+\social[linkedin]{febonch}
+
+
+\begin{document}
+\makecvtitle
+
+\vspace{-0.8cm}
+
+
+% EDUCATION
+\section{\normalfont{Education}}
+\cventry{Aug 2025 -- May 2029}{\hspace*{2mm}B.S. in Computer Science and Bioengineering}{\hspace*{2mm}University of Illinois Urbana-Champaign \vspace{1mm}}{\textbf{\normalfont Champaign, IL}}{}{
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Intended focus: AI/ML for Computational Biology (genomics, protein modeling, generative protein design).
+    \item Relevant coursework: Data Structures, Discrete Math, Molecular and Cellular Biology.
+\end{itemize}}
+\vspace{0.4\baselineskip}
+
+\cventry{Sep 2020 -- Jul 2025}{\hspace*{2mm}A-Levels in Further Mathematics, Mathematics, Computer Science, Chemistry (A, A*, A, A)}{\hspace*{2mm}Abingdon School \vspace{1mm}}{\textbf{\normalfont Abingdon, UK}}{}{}
+\begin{itemize}
+    \setlength{\itemindent}{3mm}
+    \item Blacknall Academic Scholarship Winner (2021).
+    \item 8.6/9.0 GCSE grade average.
+\end{itemize}
+
+
+% EXPERIENCE
+\vspace{-0.2cm}
+\section{\normalfont{Experience}}
+
+\cventry{Sep 2025 -- Present}{\hspace*{2mm}Technical Team Member}{\hspace*{2mm}CortexCodec (NeuroTech @ UIUC) \vspace{1mm}}{\textbf{\normalfont Champaign, IL}}{}{
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Building EEG emotion classification; preprocessing (band-pass/notch/ICA) and feature extraction for robust signals.
+    \item Training scikit-learn/PyTorch models with cross-subject validation, optimizing near-real-time inference.
+    \item Co-designing data collection/labels and a lightweight live-predictions dashboard.
+\end{itemize}}
+\vspace{0.4\baselineskip}
+
+\cventry{Jun 2024 -- Jul 2024}{\hspace*{2mm}Software Engineering Intern}{\hspace*{2mm}Vyttra Diagnósticos \vspace{1mm}}{\textbf{\normalfont São Paulo, Brazil}}{}{
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Built Python ETL to ingest instrument CSVs into indexed SQLite tables.
+    \item Implemented schema + validation to flag anomalies and create QC audit logs.
+    \item Shipped a Streamlit + Plotly dashboard for sample throughput, turnaround time, and QC alerts.
+    \item Automated daily refresh and PDF reports via a CLI and Windows Task Scheduler.
+\end{itemize}}
+\vspace{0.4\baselineskip}
+
+
+
+\cventry{Sep 2022 -- May 2025}{\hspace*{2mm}Coach \& Program Coordinator}{\hspace*{2mm}Summertown CP Warriors (nonprofit) \vspace{1mm}}{\textbf{\normalfont Abingdon, UK}}{}{                                                       % description begins
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Coached a soccer team for 15 children (ages 4–13) with mobility disabilities; managed 4 volunteers.
+    \item Led a Paris–Geneva bike ride fundraiser (local press), financing new accessible equipment.
+\end{itemize}
+}   
+
+% PROJECTS
+\vspace{-0.2cm}
+\section{\normalfont{Projects}}
+
+\cvitem{\hspace*{2mm}Compressed Genomic K-mer Search Engine}{
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Building a C++ k-mer index (minimizers + FM-index) with compressed bitmaps for fast presence/count queries.
+    \item Implementing memory-mapped, cache-aware search with Bloom/Cuckoo filters and a clean CLI.
+    \item Benchmarking on GB-scale FASTA/FASTQ with golden tests and reproducible runs.
+\end{itemize}}
+\vspace{0.4\baselineskip}
+
+
+\cvitem{\hspace*{2mm}ESM-2 Fine-Tuning for Protein Function Classification (Gene Ontology)}{
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Built FASTA preprocessing pipeline with deterministic splits and GO vectors for 150k+ proteins.
+    \item Implemented CLS embedding extraction (ESM-2 650M; PyTorch + Transformers) and self-supervised MLM adaptation.
+    \item Tuned MLP + LoRA (Optuna, W\&B) to strong balanced-F1 across hundreds of CAFA-5 terms.
+\end{itemize}}
+\vspace{0.4\baselineskip}
+
+\cvitem{\hspace*{2mm}3D Fractal Generator (Real-Time Ray Marcher)}{
+\begin{itemize}
+    \vspace{1mm}
+    \setlength{\itemindent}{3mm}
+    \item Implemented signed-distance-field ray marching in C++ with sphere tracing and normal estimation for 3D fractals.
+    \item Modularized the rendering pipeline: parameterized distance estimators and swappable lighting models at runtime.
+    \item Optimized render loop (BV culling, adaptive steps, early-exit) and added a UI for real-time fractal tuning.
+\end{itemize}}
+
+
+% SKILLS
+\vspace{-0.2cm}
+\section{\normalfont{Skills}}
+{\normalfont\normalsize
+\hspace*{2mm}\textbf{Languages:}\, Python, C++, SQL, TypeScript, JavaScript, GLSL
+\newline \hspace*{2mm}\textbf{Technologies:}\, Linux, PyTorch, OpenGL, React.js, Node.js, Docker, Git, \LaTeX
+\newline \hspace*{2mm}\textbf{Fluency:}\, English (Native), Portuguese (Native), Spanish (Conversational), Mandarin Chinese (HSK 4 cert.)
+}
+
+\end{document}
