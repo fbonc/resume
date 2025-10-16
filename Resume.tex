@@ -1,15 +1,19 @@
 \documentclass[10pt,a4paper]{moderncv}
 \moderncvstyle{banking}
 
+
 % ---------- Packages ----------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{lmodern}  % Computer Modern look
+\AtBeginDocument{\renewcommand{\familydefault}{\rmdefault}} % Force serif (Computer Modern)
+
 \usepackage[scale=0.9,bottom=16mm,footskip=6mm]{geometry}
 \usepackage[inline]{enumitem}
 \usepackage{anyfontsize}
-\usepackage[default]{sourcesanspro}
+% \usepackage[default]{sourcesanspro}
 \usepackage{etoolbox}
-\renewcommand{\familydefault}{\sfdefault}
+% \renewcommand{\familydefault}{\sfdefault}
 
 % ---------- Global spacing rules ----------
 \newlength{\CVTitleAfterSpace} \setlength{\CVTitleAfterSpace}{-0.8cm}  % after \makecvtitle
@@ -28,6 +32,7 @@
                     before=\normalfont\normalsize}
 }
 
+
 % ---------- Auto spacing patches (remove all manual \vspace in body) ----------
 % Space after the title
 \apptocmd{\makecvtitle}{\vspace*{\CVTitleAfterSpace}}{}{}
@@ -45,11 +50,11 @@
 \colorlet{firstnamecolor}{color0}
 
 % ---------- Personal data ----------
-\name{\textbf{\normalfont Felipe}}{\ \textbf{\normalfont Augusto Bonchristiano}}
+\name{\textbf{\normalfont Felipe }}{\textbf{\normalfont Augusto Bonchristiano}}
 \phone[mobile]{(404) 822-9731}
 \email{felipe.bonchristiano@outlook.com}
 \homepage{\underline{febonch.com}}
-\extrainfo{\textbf{Citizenship:} United Kingdom, Italy (EU), Brazil}
+\extrainfo{Citizenship: United Kingdom, Italy (EU), Brazil}
 % \extrainfo{\textbf{Work authorization:} U.S. F-1 CPT eligible \makeheaddetailssymbol \textbf{Citizenship:} United Kingdom, Italy (EU), Brazil}
 
 % Remove icons/symbols for contact fields
@@ -75,38 +80,22 @@
         {\textbf{\normalfont Champaign, IL}}{}%
         {%
           \begin{itemize}
-            \item Intended focus: AI/ML for Computational Biology (genomics, protein modeling, generative protein design).
-            \item Relevant coursework: Data Structures, Discrete Math, Molecular and Cellular Biology.
+            \item Concentration: AI/ML for Computational Biology (genomics, protein modeling, generative protein design)
+            \item Relevant coursework: Data Structures, Discrete Math, Molecular and Cellular Biology
           \end{itemize}
         }
 
-% \cventry{Sep 2020 -- Jul 2025}
-%         {\hspace*{2mm}A-Levels in Further Mathematics, Mathematics, Computer Science, Chemistry (A, A*, A, A)}
-%         {\hspace*{2mm}Abingdon School \vspace{1mm}}
-%         {\textbf{\normalfont Abingdon, UK}}{}{}
+\cventry{Sep 2020 -- Jul 2025}
+        {\hspace*{2mm}A-Levels in Further Maths, Mathematics, Computer Science, Chemistry (A, A*, A, A)}
+        {\hspace*{2mm}Abingdon School \vspace{1mm}}
+        {\textbf{\normalfont Abingdon, UK}}{}{
+        \begin{itemize}
+            \item SAT: 1540 (790 Math, 750 English)
+        \end{itemize}
+        }
 
 
-
-% ================================
-% HONORS & AWARDS
-% ================================
-\section{\normalfont Honors \& Awards}
-
-\begin{itemize}
-  \item Blacknall Academic Scholarship Winner (2021) — Abingdon School, UK
-  \item Gold, UKMT Senior Mathematical Challenge (2024)
-
-  % Both chemistry awards on ONE line, no extra bullet:
-  \item Chemistry distinctions:
-        \begin{itemize*}[label={}, itemjoin={{ \textbar\ }}, itemjoin*={{ \textbar\ }}]
-          \item Gold, Cambridge Chemistry Challenge (2024)
-          \item Silver, UK Chemistry Olympiad (2025)
-        \end{itemize*}
-\end{itemize}
-
-
-
-
+\vspace*{-3mm}
 % ================================
 % EXPERIENCE
 % ================================
@@ -114,76 +103,91 @@
 
 \cventry{Sep 2025 -- Present}
         {\hspace*{2mm}Technical Team Member}
-        {\hspace*{2mm}CortexCodec (under NeuroTech@UIUC) \vspace{1mm}}
+        {\hspace*{2mm}CortexCodec \normalfont{(15-student research team under NeuroTech@UIUC)} \vspace{1mm}}
         {\textbf{\normalfont Champaign, IL}}{}%
         {%
           \begin{itemize}
-            \item Campus-funded student research team building an EEG affect-recognition pipeline.
-            \item Building EEG emotion classification; preprocessing (band-pass/notch/ICA) and feature extraction for robust signals.
-            \item Training scikit-learn/PyTorch models with cross-subject validation, optimizing near-real-time inference.
-            \item Co-designing data collection/labels and a lightweight live-predictions dashboard.
+            \item Co-developing a Python system that classifies brainwaves into real-time emotion predictions
+            \item Leading design of EEG data collection, preprocessing (band-pass/notch/ICA) for clean signals and feature extraction
+            \item Training scikit-learn/PyTorch models with cross-subject validation
           \end{itemize}
         }
 
 \cventry{Jun 2024 -- Jul 2024}
         {\hspace*{2mm}Software Engineering Intern}
-        {\hspace*{2mm}Vyttra Diagnósticos \vspace{1mm}}
+        {\hspace*{2mm}Vyttra Diagnostics \vspace{1mm}}
         {\textbf{\normalfont São Paulo, Brazil}}{}%
         {%
           \begin{itemize}
-            \item Built Python ETL to ingest instrument CSVs into indexed SQLite tables.
-            \item Implemented schema + validation to flag anomalies and create QC audit logs.
-            \item Shipped a Streamlit + Plotly dashboard for sample throughput, turnaround time, and QC alerts.
-            \item Automated daily refresh and PDF reports via a CLI and Windows Task Scheduler.
+            \item Spearheaded project to transform lab instrument data (Python/Pandas) into a SQLite database
+            \item Implemented schema and validation to flag equipment anomalies and create QC audit logs
+            \item Shipped a Streamlit \texttt{+} Plotly dashboard for sample throughput, turnaround time, and QC alerts
+            \item Automated daily refresh and PDF reports via a CLI and Windows Task Scheduler
           \end{itemize}
         }
 
 \cventry{Sep 2022 -- May 2025}
         {\hspace*{2mm}Coach \& Program Coordinator}
-        {\hspace*{2mm}Summertown CP Warriors (nonprofit) \vspace{1mm}}
+        {\hspace*{2mm}Summertown CP Warriors \normalfont{(nonprofit)} \vspace{1mm}}
         {\textbf{\normalfont Abingdon, UK}}{}%
         {%
           \begin{itemize}
-            \item Coached a soccer team for 15 children (ages 4–13) with mobility disabilities; managed 4 volunteers.
-            \item Led a Paris–Geneva bike ride fundraiser (local press), financing new accessible equipment.
+            \item Coached a soccer team for 15 children (ages 4–13) with mobility disabilities; managed 4 volunteers
+            \item Led a Paris–Geneva bike ride fundraiser (\$2000\texttt{+}), financing new accessible equipment
           \end{itemize}
         }
+
+\vspace*{-3mm}
+
+% ================================
+% HONORS & AWARDS
+% ================================
+\section{\normalfont Honors}
+\begin{itemize}
+    \item Gold, UKMT Senior Mathematical Challenge (2024)
+    \item Chemistry: Gold, Cambridge Chemistry Challenge (2024) | Silver, UK Chemistry Olympiad (2025)
+    \item Blacknall Academic Scholarship, Abingdon School (2020 -- 2025)
+\end{itemize}
+
+\vspace*{-3mm}
 
 % ================================
 % PROJECTS
 % ================================
 \section{\normalfont Projects}
 
-\cvitem{\hspace*{2mm}Genomic K-mer Search Engine}{%
+\cvitem{\hspace*{2mm}Genomic Snippet Search Engine \normalfont{(K-mer indexing)}}{%
   \begin{itemize}
-    \item Building a C++ k-mer index (minimizers + FM-index) with compressed bitmaps for fast presence/count queries.
-    \item Implementing memory-mapped, cache-aware search with Bloom/Cuckoo filters and a clean CLI.
-    \item Benchmarking on GB-scale FASTA/FASTQ with golden tests and reproducible runs.
+    \item Building a C\texttt{+}\texttt{+} k-mer index (minimizers \texttt{+} FM-index) with compressed bitmaps for fast presence/count queries
+    \item Implementing memory-mapped, cache-aware search with Bloom/Cuckoo filters and a clean CLI
+    \item Benchmarking on GB-scale FASTA/FASTQ with golden tests and reproducible runs
   \end{itemize}
 }
 
-\cvitem{\hspace*{2mm}ESM-2 Fine-Tuning for Protein Function Classification (Gene Ontology)}{%
+\cvitem{\hspace*{2mm}Protein Function Classification with ESM-2 Fine-Tuning \normalfont{(Gene Ontology)}}{%
   \begin{itemize}
-    \item Built FASTA preprocessing pipeline with deterministic splits and GO vectors for 150k+ proteins.
-    \item Implemented CLS embedding extraction (ESM-2 650M; PyTorch + Transformers) and self-supervised MLM adaptation.
-    \item Tuned MLP + LoRA (Optuna, W\&B) to strong balanced-F1 across hundreds of CAFA-5 terms.
+    \item Built FASTA preprocessing pipeline with deterministic splits and GO vectors for 150k\texttt{+} proteins
+    \item Implemented CLS embedding extraction (ESM-2 650M; PyTorch \texttt{+} Transformers) and self-supervised MLM adaptation
+    \item Tuned MLP \texttt{+} LoRA (Optuna, W\&B) to strong balanced-F1 across hundreds of CAFA-5 terms
   \end{itemize}
 }
 
-\cvitem{\hspace*{2mm}3D Fractal Generator (Real-Time Ray Marcher)}{%
+\cvitem{\hspace*{2mm}Real-Time 3D Fractal Generator and Explorer \normalfont{(Ray Marched SDFs)}}{%
   \begin{itemize}
-    \item Implemented signed-distance-field ray marching in C++ with sphere tracing and normal estimation for 3D fractals.
-    \item Modularized the rendering pipeline: parameterized distance estimators and swappable lighting models at runtime.
-    \item Optimized render loop (BV culling, adaptive steps, early-exit) and added a UI for real-time fractal tuning.
+    \item Implemented signed-distance-field ray marching in C\texttt{+}\texttt{+} with sphere tracing and normal estimation for 3D fractals.
+    \item Modularized the rendering pipeline: parameterized distance estimators and swappable lighting models at runtime
+    \item Optimized render loop (BV culling, adaptive steps, early-exit) and added a UI for real-time fractal tuning
   \end{itemize}
 }
+
+\vspace*{-3mm}
 
 % ================================
 % SKILLS
 % ================================
 \section{\normalfont Skills}
 {\normalfont\normalsize
-\hspace*{2mm}\textbf{Languages:}\, Python, C++, SQL, TypeScript, JavaScript, GLSL\\
+\hspace*{2mm}\textbf{Languages:}\, Python, C\texttt{+}\texttt{+}, SQL, TypeScript, JavaScript, GLSL\\
 \hspace*{2mm}\textbf{Technologies:}\, Linux, PyTorch, OpenGL, React.js, Node.js, Docker, Git, \LaTeX\\
 \hspace*{2mm}\textbf{Fluency:}\, English (Native), Portuguese (Native), Spanish (Conversational), Mandarin Chinese (HSK 4 cert.)
 }
